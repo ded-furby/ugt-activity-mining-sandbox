@@ -30,6 +30,7 @@ Reviewers are asked for product feedback on action quality, watchlist/risk-copy 
 
 - Wallet-linked activity events
 - Game, marketplace, NFT, developer, and community action types
+- Watchlist review actions with explicit risk acknowledgement
 - Duplicate and low-confidence checks
 - Simple contribution scoring
 - Public-safe status output
@@ -75,11 +76,12 @@ Expected output:
 {
   "status": "ecosystem_contributor",
   "contributionScore": 100,
-  "acceptedEvents": 6,
+  "acceptedEvents": 7,
   "signals": [
     "wallet_login:wallet",
     "game_session_completed:game",
-    "marketplace_order:marketplace"
+    "marketplace_order:marketplace",
+    "watchlist_reviewed:market"
   ]
 }
 ```

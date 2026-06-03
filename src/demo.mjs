@@ -14,6 +14,7 @@ const EVENT_WEIGHTS = {
   developer_api_test: 18,
   tutorial_contribution: 14,
   partner_quest_completed: 16,
+  watchlist_reviewed: 10,
 };
 
 const EVENT_TYPE_CAPS = {
@@ -24,6 +25,7 @@ const EVENT_TYPE_CAPS = {
   developer_api_test: 3,
   tutorial_contribution: 2,
   partner_quest_completed: 3,
+  watchlist_reviewed: 1,
 };
 
 function readPayload(filePath) {
@@ -54,6 +56,24 @@ function validateEvent(event, index) {
   if (event.confidence !== undefined) {
     assertConfidence(event.confidence, `events[${index}].confidence`);
   }
+}
+
+function watchlistReviewIsEligible(event) {
+  if (event.type !== 'watchlist_reviewed') {
+    return { ok: true };
+  }
+
+  const metadata = event.metadata ?? {};
+  if (metadata.riskAcknowledged !== true) {
+    return { ok: false, warning: `watchlist_review_missing_risk_ack:${event.eventId}` };
+  }
+
+  const reviewDepth = Number(metadata.reviewDepth ?? 0);
+  if (!Number.isInteger(reviewDepth) || reviewDepth < 3) {
+    return { ok: false, warning: `watchlist_review_too_shallow:${event.eventId}` };
+  }
+
+  return { ok: true };
 }
 
 function validatePayload(payload) {
@@ -108,6 +128,12 @@ function scoreActivity(payload) {
     const confidence = Number(event.confidence ?? 0.75);
     if (confidence < 0.7) {
       warnings.push(`low_confidence_event:${event.eventId}`);
+      return;
+    }
+
+    const eligibility = watchlistReviewIsEligible(event);
+    if (!eligibility.ok) {
+      warnings.push(eligibility.warning);
       return;
     }
 

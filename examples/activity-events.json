@@ -65,6 +65,19 @@
       "metadata": {
         "contributionType": "walkthrough"
       }
+    },
+    {
+      "eventId": "evt-watchlist-001",
+      "type": "watchlist_reviewed",
+      "ruleId": "market-watchlist-sanity-review",
+      "occurredAt": "2026-05-01T14:05:00.000Z",
+      "source": "market",
+      "confidence": 0.93,
+      "metadata": {
+        "watchlistId": "watch-demo-001",
+        "reviewDepth": 4,
+        "riskAcknowledged": true
+      }
     }
   ]
 }
