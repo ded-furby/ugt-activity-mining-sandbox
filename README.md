@@ -12,14 +12,19 @@ This open-source sandbox comes from Binergy's public UGT ecosystem work at https
 
 If you build games, marketplaces, quests, wallet communities, or developer ecosystems, the best way to help is one concrete rule proposal.
 
+- Latest June 2026 builder feedback release: https://github.com/huzheyu93-afk/ugt-activity-mining-sandbox/releases/tag/v0.1.1-builder-feedback-watchlist
 - Start issue: https://github.com/huzheyu93-afk/ugt-activity-mining-sandbox/issues/1
 - Good first issue: https://github.com/huzheyu93-afk/ugt-activity-mining-sandbox/issues/4
 - Feedback prompt: https://github.com/huzheyu93-afk/ugt-activity-mining-sandbox/issues/3
 - Seed discussion: https://github.com/huzheyu93-afk/ugt-activity-mining-sandbox/discussions/2
+- Builder feedback route: https://www.binergy.io/ugt-ecosystem-mining?utm_source=github&utm_medium=oss&utm_campaign=soft_launch_developer_feedback_202606&utm_content=ugt_repo_readme
+- Market/watchlist review route: https://www.binergy.io/market?utm_source=github&utm_medium=oss&utm_campaign=soft_launch_trading_watch_202606&utm_content=ugt_repo_readme
 
 Useful question:
 
 > Which useful action should count, and which anti-abuse cap should stop repeated low-quality activity?
+
+Reviewers are asked for product feedback on action quality, watchlist/risk-copy clarity, and abuse limits. This repo does not ask for deposits, trades, token purchases, or private wallet data.
 
 ## What It Demonstrates
 
