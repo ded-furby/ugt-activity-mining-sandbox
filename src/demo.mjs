@@ -118,13 +118,6 @@ function scoreActivity(payload) {
       return;
     }
 
-    const nextCount = (typeCounts.get(event.type) || 0) + 1;
-    typeCounts.set(event.type, nextCount);
-    if (nextCount > EVENT_TYPE_CAPS[event.type]) {
-      warnings.push(`event_type_cap_reached:${event.type}`);
-      return;
-    }
-
     const confidence = Number(event.confidence ?? 0.75);
     if (confidence < 0.7) {
       warnings.push(`low_confidence_event:${event.eventId}`);
@@ -134,6 +127,13 @@ function scoreActivity(payload) {
     const eligibility = watchlistReviewIsEligible(event);
     if (!eligibility.ok) {
       warnings.push(eligibility.warning);
+      return;
+    }
+
+    const nextCount = (typeCounts.get(event.type) || 0) + 1;
+    typeCounts.set(event.type, nextCount);
+    if (nextCount > EVENT_TYPE_CAPS[event.type]) {
+      warnings.push(`event_type_cap_reached:${event.type}`);
       return;
     }
 

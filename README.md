@@ -33,6 +33,7 @@ Reviewers are asked for product feedback on action quality, watchlist/risk-copy 
 - Watchlist review actions with explicit risk acknowledgement
 - Duplicate and low-confidence checks
 - Simple contribution scoring
+- A one-accepted-event cap for `watchlist_reviewed` in the sample scorer
 - Public-safe status output
 - A CTA route back to the UGT ecosystem mining landing page
 
